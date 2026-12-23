@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dunkel">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chantis Geburtstage</title>
+<meta name="description" content="Geburtstage und Jahrestage im Blick: sortiert nach dem nächsten Termin, mit Countdown. Alle Daten bleiben auf diesem Gerät.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#16110c">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="kopf">
+  <h1>Chantis Geburtstage</h1>
+</header>
+
+<main id="haupt">
+
+  <!-- ÜBERSICHT -->
+  <section id="ansicht-uebersicht" class="ansicht">
+    <div class="karte heute-karte versteckt" id="ue-heute-karte">
+      <h2>🎂 Heute</h2>
+      <div id="ue-heute-liste"></div>
+    </div>
+
+    <div class="karte versteckt" id="ue-leer-karte">
+      <h2>Noch keine Einträge</h2>
+      <p>Trage die erste Person ein – die Liste sortiert sich danach von selbst nach dem nächsten Geburtstag.</p>
+      <button type="button" class="haupt-knopf" id="ue-neu">+ Erste Person eintragen</button>
+      <p class="hinweis">Tipp: Kontakte aus Google Kontakte kannst du in den Einstellungen per Datei (vCard oder CSV) übernehmen.</p>
+    </div>
+
+    <div class="karte versteckt" id="ue-naechste-karte">
+      <h2>Als Nächstes</h2>
+      <div id="ue-naechste"></div>
+    </div>
+
+    <div class="karte versteckt" id="ue-30-karte">
+      <h2>In den nächsten 30 Tagen</h2>
+      <div id="ue-30-liste"></div>
+    </div>
+
+    <div class="karte versteckt" id="ue-blick-karte">
+      <h2>Auf einen Blick</h2>
+      <p class="blick-zeile" id="ue-blick-anzahl"></p>
+      <p class="blick-zeile" id="ue-blick-runder"></p>
+      <p class="blick-zeile" id="ue-blick-schnitt"></p>
+    </div>
+  </section>
+
+  <!-- LISTE -->
+  <section id="ansicht-liste" class="ansicht versteckt">
+    <h2 class="bereich-titel">Alle Einträge</h2>
+    <input type="search" id="li-suche" class="feld" placeholder="Name suchen …" aria-label="Name suchen">
+    <div class="chips" id="li-gruppen" role="group" aria-label="Gruppe filtern"></div>
+    <button type="button" class="haupt-knopf" id="li-neu">+ Person</button>
+    <p class="hinweis">Sortiert nach dem nächsten Geburtstag – der nächste steht immer oben.</p>
+    <div id="li-liste"></div>
+    <p class="hinweis versteckt" id="li-leer">Keine Einträge gefunden. Passe Suche oder Filter an oder trage eine Person ein.</p>
+  </section>
+
+  <!-- KALENDER -->
+  <section id="ansicht-kalender" class="ansicht versteckt">
+    <div class="monat-nav">
+      <button type="button" class="nav-knopf" id="ka-zurueck" aria-label="Monat zurück">◀</button>
+      <h2 class="bereich-titel" id="ka-monat">Monat</h2>
+      <button type="button" class="nav-knopf" id="ka-vor" aria-label="Monat vor">▶</button>
+    </div>
+    <button type="button" class="zweit-knopf" id="ka-heute">Zum aktuellen Monat</button>
+    <div class="kalender-raster" id="ka-raster"></div>
+    <div class="karte">
+      <h3 id="ka-monat-liste-titel">Geburtstage in diesem Monat</h3>
+      <div id="ka-monat-liste"></div>
+    </div>
+
+    <h2 class="bereich-titel">Jahresübersicht</h2>
+    <div id="ka-jahr"></div>
+  </section>
+
+  <!-- EINSTELLUNGEN -->
+  <section id="ansicht-einstellungen" class="ansicht versteckt">
+    <h2 class="bereich-titel">Einstellungen</h2>
+
+    <div class="karte">
+      <h3>Erinnerungen über den Kalender</h3>
+      <p>Diese App läuft ohne Server und kann selbst keine Benachrichtigungen zu einer festen Uhrzeit einplanen. Zuverlässig geht es über deinen Kalender: Exportiere alle Einträge als Kalender-Datei (ICS) und importiere sie in deinen Google Kalender – der Kalender erinnert dich dann, auch wenn die App geschlossen ist.</p>
+      <span class="feld-beschriftung">Erinnern (jeweils um 9:00 Uhr):</span>
+      <div id="ein-vorlauf"></div>
+      <button type="button" class="haupt-knopf" id="ein-ics">Alle in den Kalender übernehmen (ICS-Datei)</button>
+      <p class="hinweis">Jeder Eintrag wird ein jährlich wiederkehrender Termin um 9:00 Uhr mit den gewählten Erinnerungen. Änderst du später Einträge, exportiere die Datei einfach neu.</p>
+    </div>
+
+    <div class="karte">
+      <h3>Kontakte übernehmen</h3>
+      <p class="hinweis">Exportiere deine Kontakte bei Google Kontakte als vCard (.vcf) oder CSV und wähle die Datei hier aus. Du bekommst eine Vorschau mit Auswahl – übernommen wird nur, was du anhakst.</p>
+      <label class="zweit-knopf datei-knopf" for="ein-kontakt-datei">vCard- oder CSV-Datei wählen</label>
+      <input type="file" id="ein-kontakt-datei" accept=".vcf,.csv,text/vcard,text/csv" class="versteckt">
+    </div>
+
+    <div class="karte">
+      <h3>Meine Daten</h3>
+      <p class="hinweis">Alle Daten liegen nur auf diesem Gerät in dieser App. Es gibt kein Konto und keine Übertragung an einen Server.</p>
+      <button type="button" class="zweit-knopf" id="ein-export-json">Daten sichern (JSON-Export)</button>
+      <label class="zweit-knopf datei-knopf" for="ein-import-datei">Gesicherte Daten laden (JSON-Import)</label>
+      <input type="file" id="ein-import-datei" accept=".json,application/json" class="versteckt">
+      <button type="button" class="zweit-knopf" id="ein-export-csv">Liste als CSV exportieren</button>
+      <button type="button" class="gefahr-knopf" id="ein-alles-loeschen">Alle Daten löschen</button>
+      <p class="hinweis" id="ein-meldung" role="status"></p>
+    </div>
+
+    <div class="karte">
+      <h3>Hilfe</h3>
+      <p class="hinweis"><strong>29. Februar:</strong> Wer am 29. Februar Geburtstag hat, wird in Jahren ohne Schalttag am 28. Februar gefeiert – Countdown und Alter richten sich danach.</p>
+      <p class="hinweis"><strong>Geburtsjahr:</strong> Das Jahr ist freiwillig. Ohne Jahr zeigt die App nur den Countdown, kein Alter.</p>
+      <p class="hinweis"><strong>Erledigt-Haken:</strong> In der Detailansicht kannst du pro Jahr abhaken, dass du schon gratuliert oder ein Geschenk besorgt hast. Nach dem Geburtstag setzt sich der Haken von selbst zurück.</p>
+      <p class="hinweis"><strong>Gratulieren:</strong> In der Detailansicht gibt es einen WhatsApp-Knopf mit fertigem Grußtext. Mit gespeicherter Nummer öffnet sich der Chat direkt, ohne Nummer die WhatsApp-Auswahl.</p>
+    </div>
+
+    <div class="karte">
+      <p class="hinweis">App-Version: <span id="ein-version">1</span></p>
+    </div>
+  </section>
+</main>
+
+<!-- FUSSNAVIGATION -->
+<nav class="fussnav" aria-label="Hauptbereiche">
+  <button type="button" class="fussnav-knopf aktiv" data-ansicht="uebersicht"><span class="fussnav-symbol">▦</span>Übersicht</button>
+  <button type="button" class="fussnav-knopf" data-ansicht="liste"><span class="fussnav-symbol">☰</span>Liste</button>
+  <button type="button" class="fussnav-knopf" data-ansicht="kalender"><span class="fussnav-symbol">▤</span>Kalender</button>
+  <button type="button" class="fussnav-knopf" data-ansicht="einstellungen"><span class="fussnav-symbol">⚙</span>Einstellungen</button>
+</nav>
+
+<!-- FORMULAR: PERSON -->
+<div id="blatt-person" class="blatt-verdeckung versteckt">
+  <div class="blatt" role="dialog" aria-labelledby="person-titel">
+    <h2 id="person-titel">Neue Person</h2>
+    <span class="feld-beschriftung">1. Art</span>
+    <div class="umschalter" role="group" aria-label="Art wählen">
+      <button type="button" id="p-art-geburtstag" class="umschalter-knopf">🎂 Geburtstag</button>
+      <button type="button" id="p-art-jahrestag" class="umschalter-knopf">💍 Jahrestag</button>
+    </div>
+    <label class="feld-beschriftung" for="p-name">2. Name</label>
+    <input type="text" id="p-name" class="feld" maxlength="60" placeholder="z. B. Max Mustermann">
+    <span class="feld-beschriftung">3. Datum</span>
+    <div class="datum-reihe">
+      <label>Tag<input type="number" id="p-tag" class="feld" min="1" max="31" step="1" inputmode="numeric" placeholder="Tag"></label>
+      <label>Monat
+        <select id="p-monat" class="feld">
+          <option value="1">Januar</option><option value="2">Februar</option>
+          <option value="3">März</option><option value="4">April</option>
+          <option value="5">Mai</option><option value="6">Juni</option>
+          <option value="7">Juli</option><option value="8">August</option>
+          <option value="9">September</option><option value="10">Oktober</option>
+          <option value="11">November</option><option value="12">Dezember</option>
+        </select>
+      </label>
+      <label>Jahr<input type="number" id="p-jahr" class="feld" min="1900" max="2100" step="1" inputmode="numeric" placeholder="Jahr"></label>
+    </div>
+    <label class="pruef-zeile"><input type="checkbox" id="p-jahr-unbekannt"> Geburtsjahr unbekannt</label>
+    <span class="feld-beschriftung">4. Gruppe</span>
+    <div class="chips" id="p-gruppen" role="group" aria-label="Gruppe wählen"></div>
+    <label class="feld-beschriftung" for="p-telefon">5. Telefonnummer (freiwillig, für WhatsApp)</label>
+    <input type="tel" id="p-telefon" class="feld" maxlength="30" placeholder="z. B. 0151 23456789">
+    <label class="feld-beschriftung" for="p-notiz">6. Notiz / Geschenkidee (freiwillig)</label>
+    <input type="text" id="p-notiz" class="feld" maxlength="200" placeholder="z. B. Geschenkidee: Buch über …">
+    <p class="fehler-text versteckt" id="p-fehler"></p>
+    <button type="button" class="haupt-knopf" id="p-speichern">Speichern</button>
+    <button type="button" class="gefahr-knopf versteckt" id="p-loeschen">Eintrag löschen</button>
+    <button type="button" class="zweit-knopf" id="p-abbrechen">Abbrechen</button>
+  </div>
+</div>
+
+<!-- DETAILANSICHT -->
+<div id="blatt-detail" class="blatt-verdeckung versteckt">
+  <div class="blatt" role="dialog" aria-labelledby="detail-name">
+    <div class="detail-kopf">
+      <span class="avatar" id="detail-avatar">?</span>
+      <div>
+        <h2 id="detail-name">Name</h2>
+        <p class="detail-unterzeile" id="detail-datum"></p>
+      </div>
+    </div>
+    <p class="detail-countdown" id="detail-countdown"></p>
+    <div id="detail-fakten"></div>
+    <label class="feld-beschriftung" for="detail-gruss">Grußtext für WhatsApp</label>
+    <select id="detail-gruss" class="feld"></select>
+    <button type="button" class="haupt-knopf" id="detail-whatsapp">Per WhatsApp gratulieren</button>
+    <button type="button" class="zweit-knopf" id="detail-erledigt">Als erledigt abhaken</button>
+    <button type="button" class="zweit-knopf" id="detail-bearbeiten">Bearbeiten</button>
+    <button type="button" class="gefahr-knopf" id="detail-loeschen">Eintrag löschen</button>
+    <button type="button" class="zweit-knopf" id="detail-schliessen">Schließen</button>
+  </div>
+</div>
+
+<!-- IMPORT-VORSCHAU -->
+<div id="blatt-import" class="blatt-verdeckung versteckt">
+  <div class="blatt" role="dialog" aria-labelledby="import-titel">
+    <h2 id="import-titel">Kontakte übernehmen</h2>
+    <p class="hinweis" id="import-info"></p>
+    <div id="import-liste"></div>
+    <p class="fehler-text versteckt" id="import-fehler"></p>
+    <button type="button" class="haupt-knopf" id="import-uebernehmen">Auswahl übernehmen</button>
+    <button type="button" class="zweit-knopf" id="import-abbrechen">Abbrechen</button>
+  </div>
+</div>
+
+<!-- RÜCKFRAGE -->
+<div id="blatt-frage" class="blatt-verdeckung versteckt">
+  <div class="blatt" role="alertdialog" aria-labelledby="frage-text">
+    <h2 id="frage-text">Wirklich löschen?</h2>
+    <p id="frage-detail"></p>
+    <button type="button" class="gefahr-knopf" id="frage-ja">Ja, löschen</button>
+    <button type="button" class="zweit-knopf" id="frage-nein">Abbrechen</button>
+  </div>
+</div>
+
+<script src="logik.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
